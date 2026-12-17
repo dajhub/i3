@@ -33,25 +33,50 @@ To run open a terminal and type `update-all`.
 
 ### Note
 ##### Touchpad Not Working
-If the touchpad is not working, then this may help solve (again, worth checking the script first):
+- If the touchpad is not working, then this may help solve (again, worth checking the script first):
 
-```bash
-cd i3/touchpad.sh
-./touchpad.sh
-``
+	```bash
+	cd i3/touchpad.sh
+	./touchpad.sh
+	``
 
-Content of the script:
+- Content of the script:
 
-```bash
-sudo tee -a /etc/X11/xorg.conf.d/30-touchpad.conf << 'EOF'
-Section "InputClass"
-    Identifier "touchpad"
-    Driver "libinput"
-    MatchIsTouchpad "on"
-    Option "Tapping" "on"
-EndSection
-EOF
-```
+	```bash
+	sudo tee -a /etc/X11/xorg.conf.d/30-touchpad.conf << 'EOF'
+	Section "InputClass"
+		Identifier "touchpad"
+		Driver "libinput"
+		MatchIsTouchpad "on"
+		Option "Tapping" "on"
+	EndSection
+	EOF
+	```
+  
+
+##### Printer Setup for HP Envy
+
+- Required and optional packages
+	```bash
+	sudo apt update
+	sudo apt install cups hplip printer-driver-hpcups
+	sudo apt install system-config-printer hplip-gui sane-airscan
+	```
+
+- Add Your User to lp and lpadmin:  
+
+	```bash
+	sudo usermod -aG lp,lpadmin "$USER"
+	newgrp lpadmin
+	```
+  
+Need to logout and back in.   
+  
+- Setting up with the printers IP address:  
+
+	```bash
+	hp-setup -i <printer-ip>
+	```
 
 <details>
 <summary>Keyboard shortcuts for i3</summary>
