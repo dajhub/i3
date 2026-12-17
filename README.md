@@ -70,7 +70,7 @@ To run open a terminal and type `update-all`.
 	newgrp lpadmin
 	```
   
-Need to logout and back in.   
+	**Need to logout and back in.**   
   
 - Setting up with the printers IP address:  
 
